@@ -17,10 +17,20 @@ from pathlib import Path
 from typing import Any
 
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 from werkzeug.exceptions import HTTPException, BadRequest
 
-
 app = Flask(__name__)
+
+# Allow cross-origin requests from the local frontend
+CORS(app, resources={
+    r"/api/*": {
+        "origins": [
+            "http://127.0.0.1:5500",
+            "http://localhost:5500"
+        ]
+    }
+})
 
 STORAGE_FILE = Path(__file__).with_name("courses.json")
 
